@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aoccplant"
+version = "0.1.0"
+description = "A-Occ-Plant: plant occluded point cloud completion via amodal segmentation"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Jae Joong Lee" },
+    { name = "Bedrich Benes" },
+]
+keywords = ["plant phenomics", "3D reconstruction", "transformer", "gaussian splatting", "occlusion"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "pytorch-lightning>=2.0.0",
+    "torchmetrics>=1.0.0",
+    "lpips",
+    "numpy",
+    "Pillow",
+    "tqdm",
+    "pyyaml",
+    "wandb",
+]
+
+[project.optional-dependencies]
+xformers = ["xformers"]
+
+[project.scripts]
+aoccplant-train = "aoccplant.train:main"
+aoccplant-reconstruct = "aoccplant.reconstruct:main"
+
+[project.urls]
+Homepage = "https://github.com/JaeLee18/pp_temp"
+Repository = "https://github.com/JaeLee18/pp_temp"
+
+[tool.setuptools.packages.find]
+where = ["src"]

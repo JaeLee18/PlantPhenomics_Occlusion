@@ -1,0 +1,34 @@
+# Data (too large for git)
+data/*/
+!data/partial/
+*.zip
+
+# Checkpoints (download separately)
+*.ckpt
+*.pt
+*.pth
+!checkpoints/.gitkeep
+
+# Outputs
+reconstruction_output/
+inference_output/
+metrics_output/
+wandb/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

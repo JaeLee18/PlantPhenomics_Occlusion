@@ -1,0 +1,35 @@
+# Default training configuration for the Mask Completion Transformer (MCT).
+# Consumed by `python -m aoccplant.train --config configs/default.yaml`.
+# Any value here can be overridden on the command line.
+
+# Data / checkpointing
+# data_root:        /path/to/dataset   # or set $AOCCPLANT_DATA_ROOT
+checkpoint_dir: checkpoints
+exp_name: synthetic
+
+# Optimizer
+lr: 0.0002
+beta1: 0.5
+beta2: 0.999
+
+# Loss
+l1_lambda: 2.0
+black_pixel_weight: 1.0
+
+# Training
+batch_size: 8
+image_size: 128
+num_workers: 4
+epochs: 50
+project_name: aoccplant
+devices: auto
+
+# Model architecture
+base_channels: 64
+token_dim: 256
+num_heads: 8
+num_stages: 4
+num_convs_per_stage: 2
+num_mct_blocks_per_stage: 1
+use_pos_emb: true
+use_dropout: true

@@ -1,0 +1,15 @@
+# Core (MCT mask-completion environment)
+torch>=2.0.0
+torchvision>=0.15.0
+pytorch-lightning>=2.0.0
+torchmetrics>=1.0.0
+lpips                 # required by torchmetrics LPIPS metric
+numpy
+Pillow
+tqdm
+pyyaml
+wandb
+
+# Optional: memory-efficient attention. The model falls back to standard
+# attention automatically if xformers is not installed.
+# xformers
